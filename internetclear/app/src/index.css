@@ -1,0 +1,324 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* === 现代白底安全中心主题 === */
+
+    /* 背景色 */
+    --background: 0 0% 96.9%;
+    --foreground: 0 0% 11.4%;
+
+    /* 卡片 */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 11.4%;
+
+    /* 弹出层 */
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 11.4%;
+
+    /* 主强调色 — Apple 蓝 */
+    --primary: 211 100% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    /* 次色 */
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 0 0% 11.4%;
+
+    /* 静音/禁用 */
+    --muted: 240 5% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    /* 强调色 */
+    --accent: 211 100% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    /* 危险 */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* 边框与输入 */
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 211 100% 45%;
+    --radius: 0.75rem;
+
+    /* 侧边栏 */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 0 0% 11.4%;
+    --sidebar-primary: 211 100% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 5% 96%;
+    --sidebar-accent-foreground: 0 0% 11.4%;
+    --sidebar-border: 0 0% 90%;
+    --sidebar-ring: 211 100% 45%;
+  }
+
+  body {
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background-color: #F5F5F7;
+    color: #1D1D1F;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  ::selection {
+    background-color: rgba(0, 113, 227, 0.15);
+    color: #1D1D1F;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #D1D1D6;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #0071E3;
+  }
+}
+
+@layer components {
+  .font-mono {
+    font-family: 'JetBrains Mono', 'SF Mono', Monaco, monospace;
+  }
+
+  /* ===== 现代卡片 ===== */
+  .modern-card {
+    background: #FFFFFF;
+    border-radius: 12px;
+    border: 1px solid #E5E5EA;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .modern-card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.03);
+    border-color: #D1D1D6;
+  }
+
+  /* ===== 现代按钮 ===== */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: #0071E3;
+    color: #FFFFFF;
+    font-family: 'Noto Sans SC', system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 2px rgba(0, 113, 227, 0.2);
+  }
+
+  .btn-primary:hover {
+    background: #0077ED;
+    box-shadow: 0 4px 12px rgba(0, 113, 227, 0.3);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(0, 113, 227, 0.2);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: #F5F5F7;
+    color: #1D1D1F;
+    font-family: 'Noto Sans SC', system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 1px solid #E5E5EA;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-secondary:hover {
+    background: #EBEBF0;
+    border-color: #D1D1D6;
+  }
+
+  /* ===== 现代切换开关 ===== */
+  .toggle-modern {
+    width: 44px;
+    height: 24px;
+    background: #E5E5EA;
+    border-radius: 12px;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.25s ease;
+    flex-shrink: 0;
+  }
+
+  .toggle-modern::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #FFFFFF;
+    border-radius: 50%;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.25s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  }
+
+  .toggle-modern-active {
+    background: #34C759;
+  }
+
+  .toggle-modern-active::after {
+    transform: translateX(20px);
+  }
+
+  /* ===== 状态指示点 ===== */
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    position: relative;
+  }
+
+  .status-dot::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    animation: statusPulse 2s ease-in-out infinite;
+  }
+
+  .status-dot-active {
+    background: #34C759;
+  }
+
+  .status-dot-active::after {
+    border: 2px solid rgba(52, 199, 89, 0.3);
+  }
+
+  .status-dot-warning {
+    background: #FF9F0A;
+  }
+
+  .status-dot-warning::after {
+    border: 2px solid rgba(255, 159, 10, 0.3);
+  }
+
+  .status-dot-danger {
+    background: #FF3B30;
+  }
+
+  .status-dot-danger::after {
+    border: 2px solid rgba(255, 59, 48, 0.3);
+  }
+
+  /* ===== 安全等级条 ===== */
+  .security-bar {
+    height: 6px;
+    border-radius: 3px;
+    background: #E5E5EA;
+    overflow: hidden;
+  }
+
+  .security-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.5s ease, background 0.5s ease;
+  }
+
+  /* ===== 协议卡片 ===== */
+  .protocol-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    border: 1px solid #F0F0F2;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .protocol-card:hover {
+    border-color: #D1D1D6;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  }
+
+  .protocol-card-active {
+    background: #F0F9FF;
+    border-color: #0071E3;
+  }
+
+  /* ===== 图标容器 ===== */
+  .icon-box {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .icon-box-blue {
+    background: #F0F9FF;
+    color: #0071E3;
+  }
+
+  .icon-box-red {
+    background: #FFF1F0;
+    color: #DC2626;
+  }
+
+  .icon-box-green {
+    background: #F0FDF4;
+    color: #059669;
+  }
+
+  .icon-box-orange {
+    background: #FFFBEB;
+    color: #D97706;
+  }
+
+  /* ===== 分隔线 ===== */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #E5E5EA, transparent);
+  }
+}
+
+@keyframes statusPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0.5;
+  }
+}
